@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ga}{\mathrm{P}\Gamma\mathrm L}
+\newcommand{\PG}{\mathrm{PG}}
+\title{Counting linear sets of high minimum weight\\on a projective line}
+\author{Saar Shai\\[2pt]\small Independent researcher\\
+\href{https://orcid.org/0009-0002-2266-7909}{\small ORCID 0009-0002-2266-7909}}
+\date{Working preprint, 19 December 2026}
+\hypersetup{pdftitle={Counting linear sets of high minimum weight on a projective line},pdfauthor={Saar Shai}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\maketitle
+\begin{abstract}
+There are exactly $q^2+2q+3$ projective linear equivalence classes of spanning rank-four $\F_q$-linear sets on the projective line over $\F_{q^4}$. We also give an explicit count under projective semilinear equivalence. The objects counted are point sets, so distinct subspaces defining the same points must be identified. We use trace orthogonality to control this identification and count Frobenius orbits of cross ratios and unordered pairs of cross ratios. A completion theorem then transfers the enumeration to subspaces of higher rank with a lower bound on the positive point weights. More precisely, for rank $n-c$ over the base field in extension degree $n$, the admissible supports reduce to a union of families over intermediate fields when the weight threshold is at least two and exceeds $c$. We evaluate both counts whenever the resulting ranks are at most four. In the binary cases of rank eleven in degree twelve and rank fifteen in degree sixteen, excluding points of weight one gives respectively 23 and 43 semilinear classes.
+\end{abstract}
+\noindent\textbf{Keywords.} Linear sets, finite geometry, projective equivalence, finite fields, scattered linear sets.
+
+\section{The counting problem}
+A rank-four linear set can have $q^3+1$ points in two different ways. One point may have weight three, or $q+1$ points may have weight two. Even after choosing the second type, a parameter remains. To count point sets we must determine when a change of parameter gives the same orbit, including changes arising from a different subspace representing the same points.
+
+Write $b=p^e$ for a prime power, take $n\ge2$, and put $E=\F_{b^n}$. An $\F_b$-subspace $U\le E^2$ defines the support
+\[
+L_U=\{P\in\PG(1,E): w_U(P)>0\},\qquad w_U(P)=\dim_{\F_b}(U\cap P).
+\]
+Here $P$ is a one-dimensional $E$-space. We require $U$ to span $E^2$ over $E$ throughout. Count each support once up to $\Ga(2,E)$, including all absolute Frobenius powers. We forget the weights and the representation. In particular an admissible presentation suffices even when the support has other presentations.
+
+Let $C_b(n,c,w)$ denote the count for $\dim_{\F_b}U=n-c$ and minimum positive weight at least $w$. We assume
+\[
+ 0\le c<n,\qquad c<w,\qquad w\ge2,\qquad
+ R=\{r\ge2:r\mid n,\ n/r\ge w+c\}.
+\]
+We use the structural theorem of the companion preprint~\cite{completion}. The binary totals 23 and 43 use Proposition~7.1 of that unrefereed preprint to exclude other supports. The rank-four enumeration below is independent of that step. For $c=0$ the reduction follows from Csajb\'ok, Marino and Pepe~\cite[Theorem 1]{CMPe}, who show that the original space is already linear over the field of order $b^a$ when $a$ is its minimum positive weight. For $b\ge n$ the needed span and dimension formula already follow from De Beule et al.~\cite[Theorem 3.7]{DDPZ}, since the base rank is at most $n$. The degree-twelve and degree-sixteen binary examples fall outside that range. The count of the resulting families can be read independently. Bartoli et al.~\cite[Proposition 5.3 and Corollary 5.4]{BMZZ} already classify the rank-four types. The rank-three classification is classical~\cite{LV}. Earlier approaches via linear blocking sets include Polito and Polverino~\cite{PP} and Bonoli and Polverino~\cite{BP} and the scattered classification and equivalence results of Csajb\'ok and Zanella~\cite{CZ}. In particular the table in~\cite[Section 5]{BP} already describes several counts by group orbits. Its parameter $n$ for types B22 and C12 counts the degree-four labels of Section 3.1 up to Frobenius, hence equals $S-1$ in our notation. We evaluate the combined count in terms of the field parameters and account for overlaps between fields. The theorem numbers cited below refer to the linked preprint versions.
+
+\begin{theorem}\label{main}
+If $R\subseteq\{2,3,4\}$, then
+\[
+ C_b(n,c,w)={\bf1}_{2\in R}+2{\bf1}_{3\in R}
+ +{\bf1}_{4\in R}(1+2S+T+L).
+\]
+Here $\mathbf1$ denotes the indicator. The last term is omitted unless $4\in R$. In that case put $m=en/4$, $q=p^m$, and, for $i\ge0$, put $g=\gcd(i,m)$ and
+\[
+ f_i=1+\begin{cases}p^g&i/g\text{ even},\\
+ 1&i/g\text{ odd and }p\ne2,\\
+ 0&\text{otherwise}.\end{cases}
+\]
+With sums over $0\le i<2m$, define
+\begin{align*}
+ S&=\frac1{2m}\sum_i f_i,\\
+ T&=\frac1{2m}\sum_i\left[\binom{f_i}2+\frac{f_{2i}-f_i}2\right],\\
+ L&=\frac1{4m}\sum_i\sum_{u=\pm1}
+ \big[\gcd(q^2-1,p^i-u)-\gcd(q+1,p^i-u)\big].
+\end{align*}
+We use $\gcd(N,0)=N$. In particular $f_0=q+1$.
+\end{theorem}
+Theorem~\ref{linear} gives the corresponding count without field automorphisms. For fixed $b,n$, the count and indeed the collection of supports stay constant while $R$ stays fixed. The sufficient inequality $5(w+c)>n$ is unnecessary when divisibility excludes the other ranks. For instance at $n=16,c=1,w=2$ the largest eligible rank is four despite $5(w+c)=15$.
+
+\section{From representations to supports}
+\begin{lemma}
+Without restriction on $R$, the supports in question are exactly the union, over $r\in R$, of supports of spanning rank-$r$ spaces over $\F_{b^{n/r}}$ in $E^2$.
+\end{lemma}
+\begin{proof}
+Let $a\ge w$ be the minimum positive weight. Since $b^a\ge4$, Theorem~1.1 and Proposition~7.1 of~\cite{completion} apply to $U$. Thus there is a $d\mid n$ with $d\ge a$ for which the $\F_{b^d}$-span has the same support and base dimension $n-c+d-a$. Thus $d\mid a+c$. Since $c<w\le a\le d$ gives $0<a+c<2d$, we have $a+c=d$. The span has base dimension $n$ and rank $r=n/d\ge2$ because $U$ spans $E^2$. Then $d=a+c\ge w+c$, so $r\in R$. Conversely take any such parent space. Every occupied point has base weight at least $d=n/r$. Intersecting with any subspace of codimension $c$ within the parent loses at most $c$ dimensions there. Compare the truncation in~\cite[Lemma 25]{AS}. Such cuts exist since $n\ge2(w+c)$. Each retains the support, hence spans $E^2$, and has minimum weight at least $d-c\ge w$.
+\end{proof}
+This proves the assertion about constancy, including for $R$ containing larger ranks. It does not assert that the union is disjoint.
+The condition $c<w$ cannot simply be dropped. Take $b=2$, $n=8$ and $c=w=2$. Consider the graph $(z,z^4)$ restricted to a three-dimensional $\F_4$-subspace of $\F_{256}$. Each occupied point has binary weight two since $z^3=y^3$ for nonzero $z,y$ exactly when $z/y\in\F_4^\times$. Thus it has $63/3=21$ points, whereas $R=\{2\}$ yields only a subline of size seventeen.
+
+Rank two contributes the subline over $\F_{b^{n/2}}$, by moving a basis to the axes. In rank three put $Q=b^{n/3}$. A point of weight two gives a product of a two-space and a one-space by choosing a complementary vector. All hyperplanes are scalar translates by trace duality. This gives one class of supports of size $Q^2+1$.
+Otherwise all weights are one and the size is $Q^2+Q+1$. To see uniqueness, write the three basis vectors as columns of a matrix over $E$. The kernel over $E$ is generated by a triple whose entries form an $\F_Q$-basis of $E$. Indeed a dependence of the entries would allow a basis change over $\F_Q$ making one entry zero, giving two proportional columns and a heavy point. Conversely any such basis triple as kernel gives a scattered space by the same argument. Changes of the column basis act transitively on these triples and matrices with the same kernel differ by left multiplication in $\mathrm{GL}(2,E)$.
+
+\section{Rank four}
+Sections 3 and 4 count the rank-four family for every prime power $q$, including two and three, although $4\in R$ forces $q\ge4$ in the reduction. Here $K=\F_q$ and $E=\F_{q^4}$. Weights in this section are over $K$. A point of weight greater than one is called heavy. A space is scattered if it has no heavy point. We first describe the spaces up to invertible semilinear maps, then justify the passage to supports.
+\subsection{Two-dimensional factors}
+A two-space modulo multiplication by $E^\times$ has a representative $A=\langle1,x\rangle_K$. Its label is the $\mathrm{PGL}(2,K)$-orbit of $x\notin K$, by changing a basis. The quadratic elements give one label $*$, corresponding to $\F_{q^2}$. For degree four set
+\[
+ z=\frac{(x-x^q)(x^{q^2}-x^{q^3})}{(x-x^{q^2})(x^q-x^{q^3})}.
+\]
+Equality of cross ratios supplies a projectivity taking one ordered tuple of conjugates to the other. Its coefficientwise $q$-power agrees with it on three conjugates and therefore represents the same map. Normalizing one nonzero entry to one shows the map is defined over $K$. Conversely the cross ratio is invariant. Cycling the tuple gives $z^q=1-z$. A nonidentity fractional linear transformation over $K$ cannot fix an element of degree four, so there are $(q^4-q^2)/(q^3-q)=q$ such labels. They fill the trace fibre $z+z^q=1$ in $\F_{q^2}$.
+
+The absolute Frobenius acts by $z\mapsto z^p$ and fixes $*$. For its $i$th power the fixed field in $\F_{q^2}$ has degree $\gcd(i,2m)$ over $\F_p$. This is $2g$ when $i/g$ is even, in which case $m/g$ is odd and $z^q=z^{p^g}$ on that field, so the trace equation has $p^g$ solutions there. Otherwise the degree is $g$ and the equation is $2z=1$. Including $*$ gives $f_i$. All labels lie in $\F_{q^2}$ apart from the fixed symbol $*$, so $f_{i+2m}=f_i$. Burnside's lemma now gives $S$ orbits of labels and $T$ orbits of unordered pairs of distinct labels. A fixed pair consists either of two fixed labels or of a two-cycle.
+\subsection{Spaces with heavy points}
+Two different points have weights summing to at most four, since their intersections with the space are disjoint outside zero. Thus a weight-three point is the only heavy point and yields a product of a hyperplane and a line over $K$, unique up to equivalence by trace duality. Otherwise all heavy points have weight two.
+
+For minimum size sets see~\cite[Theorem 3.7]{min}. For complementary weights see also Napolitano et al.~\cite[Section 4 and Appendix A]{NPSZ}. If two such points occur, moving them to the axes gives $A\times B$ for two-spaces $A,B$. Another heavy point occurs precisely when $B=tA$ for some nonzero $t$. For unequal labels the axes are therefore intrinsic as an unordered pair. Diagonal transformations, swapping axes and field automorphisms realize exactly the equivalences on unordered pairs already counted by $T$. For equal labels normalize to $A\times A$. All heavy points have the label of $A$, as is seen by projecting their intersections to a nonzero coordinate. The scalars preserving $A$, together with zero, form a field of degree dividing two over $K$. It is quadratic exactly for $*$. Thus $*$ gives the rank-two subline already counted, and the other $S-1$ classes each have $q+1$ heavy points.
+
+For exactly one heavy point, put it on the first axis. Normalize the second projection to $B=\langle1,x\rangle_K$. A shear puts the space in the form
+\[
+ (A\times0)+\langle(0,1),(y,x)\rangle_K .
+\]
+Another heavy point exists exactly when $y\in A+xA$. Indeed the line $(tz,z)$ must lift both $1$ and $x$, so $t\in A$ and $tx-y\in A$. Hence $A+xA$ is proper and $A\cap xA\ne0$. For some nonzero $v\in A$ we have $xv\in A$, giving $A=vB$. Scale to $A=B$. Changing the lift of $x$ and shearing by an element of $A$ realize all changes of $y$ modulo $A+xA$. For a quartic label this sum is spanned by $1,x,x^2$ and the quotient has dimension one over $K$. For $*$ it equals $A=\F_{q^2}$ and the quotient has dimension one over that field. Scaling the first coordinate by the respective field acts transitively on nonzero cosets. For every label there is a $y$ outside $A+xA$, so each type occurs. For two presentations with the same label we may choose the same normalized projection and hence the same $A=B$. The preceding operations then identify the two presentations. The unique heavy point recovers the label up to Frobenius, giving $S$ classes.
+
+\subsection{Passing to point sets}
+For a rank-four space $W$, counting nonzero vectors gives
+$\sum_{P\in L_W}(q^{w_W(P)}-1)=q^4-1$.
+The weight distributions and sizes in the first two columns are classical~\cite[Lemma 10]{LV}, \cite[Result 1.13, version 1]{DB}, \cite[Proposition 5.3]{BMZZ}. The last column counts semilinear classes.
+\[
+\begin{array}{lrr}
+\text{Heavy points}&|L_W|&\text{Classes}\\\hline
+q^2+1\text{ of weight two}&q^2+1&1\\
+\text{one of weight three}&q^3+1&1\\
+q+1\text{ of weight two}&q^3+1&S-1\\
+\text{two of weight two}&q^3+q^2-q+1&T\\
+\text{one of weight two}&q^3+q^2+1&S\\
+\text{none}&q^3+q^2+q+1&1+L
+\end{array}
+\]
+Here is why the subspace counts survive passage to supports. If the same point set has a representation over $\F_{p^s}\subseteq E$, each nonsubline size in the table forces $s\le m$. For $s>m$ dividing $4m$, the only possible ranks of a spanning presentation of a proper support are two or three. Indeed a rank exceeding $4m/s$ meets every point by dimension. A rank-two support has size $p^s+1$ with $s\le2m$. Rank three requires $s=4m/3$ and gives one of the two sizes computed in Section 2. Both are strictly below $q^3+1$ since $q^{1/3}\ge2$ in that case. All nonsubline sizes are proper and at least $q^3+1$. Thus $K$ is the maximum field of linearity. By~\cite[Theorem 4.5]{CMP}, these rank-four linear sets are simple. Transporting one presentation onto the support of another and applying simplicity shows that equivalent supports have semilinearly equivalent presentations. This step separates even the two rows of size $q^3+1$.
+
+\subsection{Scattered graphs}
+The remaining row uses the construction of Lunardon and Polverino~\cite{LP} and the classification of Csajb\'ok and Zanella~\cite[Theorems 3.4 and 4.5]{CZ}, also recorded in~\cite[Corollary 5.4]{BMZZ}. Representatives are graphs
+\[
+ x\longmapsto x^q+\delta x^{q^3},\qquad N_{E/K}(\delta)\ne1.
+\]
+For $\delta\ne0$, scaling the second coordinate by $\delta^{-1}$ gives the convention of~\cite{CZ}. For the zero parameter interchange the coordinates. The parameter zero is separate. By simplicity, a semilinear equivalence of these supports would induce a semilinear equivalence of their defining spaces. Frobenius fixes the graph of $x^q$, so it suffices to exclude linear maps. If a linear map with first row $(a,b)$ sends the graph of $x^q$ to a graph with nonzero parameter, comparison of the coefficients of $x^{q^2}$ and $x^{q^3}$ in the second coordinate forces $b=a=0$.
+For nonzero parameters, Csajb\'ok and Zanella~\cite[Theorem 4.5(i)]{CZ} and, in greater generality, Tang, Zhou and Zullo~\cite[Theorem 3.1(b)]{TZZ} give equivalence precisely by Frobenius and inversion on $N_{E/\F_{q^2}}(\delta)$. Surjectivity of the norm and the tower law leave the cyclic group of order $q^2-1$ with its subgroup of order $q+1$ removed. The $4m$ automorphisms of $E$ restrict two-to-one onto the $2m$ automorphisms of $\F_{q^2}$ over $\F_p$. On exponents the actions are multiplication by $up^i$. In a cyclic group of order $N$ the fixed count is $\gcd(N,p^i-u)$. Burnside's lemma, allowing a nonfaithful action, gives exactly $L$ classes. For $q=2$ there are no admissible nonzero parameters. For $q>2$ the enumeration of these nonzero classes is already treated in~\cite[Theorem 4.2]{TZZ}. We give the fixed-point sum to use the same notation for all three counts.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+When rank four occurs, rank two always occurs and accounts for the first row. The other rows sum to $1+2S+T+L$. If rank three also occurs, its two sizes lie strictly between $q^2+1$ and $q^3+1$. When only ranks two and three are compared, $b^{n/2}<b^{2n/3}$ separates them. The reduction lemma now gives the formula, including zero for the empty union.
+\end{proof}
+\clearpage
+\section{Counting without field automorphisms}
+\begin{theorem}\label{linear}
+Under the hypotheses of Theorem~\ref{main}, the number of supports up to $\mathrm{PGL}(2,E)$ is
+\[
+ {\bf1}_{2\in R}+2{\bf1}_{3\in R}
+ +{\bf1}_{4\in R}(q^2+2q+2),
+\]
+where the last term is omitted if rank four is absent.
+\end{theorem}
+\begin{proof}
+The rank-two and rank-three arguments used only linear changes of coordinates. For rank four, semilinear simplicity alone does not justify counting linear orbits. We use instead~\cite[Theorem 4.3]{CMP}. For a nonsubline support, any other defining four-space is a scalar multiple of $W$ or of $W^\perp$, with orthogonality taken for the form
+\[
+ ((x,y),(u,v))\longmapsto\mathrm{Tr}_{E/K}(xv-yu).
+\]
+To compare projectively equivalent supports, first carry one defining space by a linear map to the support of the other. The two spaces now define precisely the same points, as required in the cited theorem. The trace pairing is nondegenerate. Every $E$-line $P$ equals $P^\perp$, so
+$\dim_K(W^\perp\cap P)=8-\dim_K(W+P)=\dim_K(W\cap P)$.
+In particular the same points are heavy, in agreement with the adjoint identity of~\cite[Lemma 3.1]{CMP}.
+
+For the weight-three case there is only one linear class. For a weight-two point move it to the first axis and let $B$ be the second projection of $W$. The first-axis intersection of $W^\perp$ is the trace annihilator of $B$. For every two-space $B=\langle u,v\rangle_K$, the products of elements of $B$ span at most $\langle u^2,uv,v^2\rangle_K$. Some nonzero $t$ annihilates this span under the trace, so the annihilator of $B$ is $tB$ by dimension. Thus for a single heavy point the dual keeps its label, since the projection and intersection labels agree. For a product the dual interchanges the labels. Indeed if $A^\circ$ denotes the trace annihilator of $A$, then $(A\times B)^\perp=B^\circ\times A^\circ$. For $M\in\mathrm{GL}(2,E)$ we have
+\[
+ (MW)^\perp=(\det M)^{-1} M(W^\perp)
+\]
+by the determinant identity for the alternating form before taking traces. Thus the calculation in adapted coordinates suffices. The normalizations in Section 3 therefore count linear support classes by retaining labels without applying Frobenius.
+
+Including the subline gives one class for that row, one weight-three class, $q$ equal nonquadratic labels, $\binom{q+1}2$ distinct pairs and $q+1$ single-heavy labels. Two of these non-scattered counts appear already in~\cite[Theorems 2.1 and 4.5(iii),(v)]{CZ}. The $q+1$ heavy points case contributes $q$ classes. The single-heavy case with label $*$ contributes one, represented by the graph of $x^q-x^{q^3}$ whose kernel is $\F_{q^2}$. The scattered row has $q(q-1)/2$ projective classes by~\cite[Theorem 4.5(iv)]{CZ}. Hence the full rank-four count is
+\[
+ 1+1+q+\binom{q+1}2+(q+1)+\frac{q(q-1)}2=q^2+2q+3.
+\]
+The subline is already counted at rank two, leaving $q^2+2q+2$ additional classes.
+\end{proof}
+
+\clearpage
+\paragraph{Two constructions and three orbits.}
+A rank-four $2$-club has exactly one point of weight two and all other occupied points of weight one. The two constructions discussed at the beginning of Section~3 of~\cite{clubs} (arXiv version 1) illustrate the distinction between a construction and an orbit. We use only that version here.
+Indeed, in Construction~2.1 of that preprint, a degree-four element $x$ gives the space
+\[
+ \{(t_1 x+t_2x^2+t_3x^3,t_3+t_4x):t_j\in K\}.
+\]
+Dividing the first coordinate by $x$ and subtracting $x^2$ times the second coordinate gives the single-heavy normal form of Section~3.2 with $A=B=\langle1,x\rangle_K$ and $y=-x^3$. Thus this construction alone realizes every quartic label. For $q=3$ the trace fibre $z+z^3=1$ has the fixed point $2$ and a conjugate pair. These give two distinct semilinear classes by Sections 3.1--3.3. The quadratic label contributes a third. All three have 37 points. The direct enumeration below also separates them without using simplicity.
+
+\section{Binary instances}
+\[
+\begin{array}{rrrrcrrrr}
+n&n-c&w&q&R&S&T&L&C_2\\\hline
+12&11&2&8&\{2,3,4\}&3&8&5&23\\
+16&15&2&16&\{2,4\}&3&18&17&43\\
+20&19&4&32&\{2,4\}&5&56&51&119\\
+24&22&4&64&\{2,3,4\}&7&178&173&369\\
+24&23&5&64&\{2,3,4\}&7&178&173&369
+\end{array}
+\]
+The corresponding projective linear totals without field automorphisms are 85 and 291 in degrees twelve and sixteen. For degree twelve there are twenty rank-four classes outside the subline, together with the subline and two rank-three classes. For degree sixteen the five sizes in increasing order are $257,4097,4337,4353,4369$ with multiplicities $1,3,18,3,18$. These are counts of unweighted point sets. To obtain representatives, take one parameter per orbit as above and choose any codimension-$c$ cut. The two degree-24 rows give the same supports even before taking equivalence. The table makes no assertion for lower thresholds when higher parent ranks enter.
+
+\paragraph{Reproducible representatives.}
+The supplement gives all 66 binary bases in degrees twelve and sixteen. An integer encodes a polynomial with its constant coefficient in the low bit. The field moduli in this convention are $4331$ and $69643$, respectively. A vector $(x,y)$ is encoded by $x+2^n y$ using the integer encodings of its coordinates. In each row the first $n-1$ basis vectors give the requested presentation. Appending the last vector restores the parent. Direct enumeration of the binary spans checks the support before and after deletion, together with the minimum weight. The proof of inequivalence uses the parameter orbits, since unequal supports alone would not suffice.
+
+For an independent arithmetic check of $S$ and $T$, the script computes the degree of
+$\gcd(X^q+X-1,X^{p^j}-X)$ over $\F_p$ for each $j\mid 2m$.
+Subtracting the contributions of shorter cycles recovers the numbers of cycles of each length. After adjoining the quadratic label it explicitly enumerates unordered-pair orbits. For $L$ it enumerates the allowed exponents up to sign and counts orbits of multiplication by $p$.
+
+\paragraph{Direct check of projective equivalence.}
+For $q=2,3$ we also enumerated all rank-four spaces containing the two coordinate vectors, without imposing any weight type. Every spanning space can be put in this form by a linear change of coordinates. Quotienting by the $\F_q$-span of the two vectors leaves a two-space in dimension six. Enumeration by reduced row echelon forms gives respectively 651 and 11011 spaces, yielding 583 and 10435 distinct supports in these coordinates. Each contains $0,1,\infty$. Normalizing every ordered triple of distinct support points to $0,1,\infty$ therefore finds every projectively equivalent support in the list, by sharp triple transitivity. Including all Frobenius conjugates gives the semilinear test. The linear counts are 11 and 18, and the semilinear counts are 8 and 13, respectively. In the latter plane the 37-point supports form four linear and three semilinear classes.
+
+\section*{Methods and use of AI tools}
+The proofs are independent of the computations. OpenAI tools and Google Gemini 4 Neon assisted with mathematical development, drafting, literature searches and verification. Claude Opus 5.5 also reviewed the proofs and references.
+
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} This research received no external funding.
+
+\noindent\textbf{Competing interests.} The author declares no competing interests.
+
+\noindent\textbf{Author contributions.} Saar Shai is the sole author and takes responsibility for the manuscript. The role of AI tools is described above.
+
+\noindent\textbf{Data and code availability.} The accompanying supplement provides all Python source files, both catalogues, reproduction instructions and recorded results. The programs require no external data.
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AS} S. Adriaensen and P. Santonastaso, On the minimum size of linear sets, Electron. J. Combin. 31 (2024), P4.52. \url{https://doi.org/10.37236/12424}.
+\bibitem{BMZZ} D. Bartoli, G. Micheli, G. Zini and F. Zullo, \href{https://arxiv.org/abs/2012.15357}{$r$-fat linearized polynomials over finite fields}, J. Combin. Theory Ser. A 189 (2022), 105609. \url{https://doi.org/10.1016/j.jcta.2022.105609}.
+\bibitem{BP} G. Bonoli and O. Polverino, $\F_q$-linear blocking sets in $\PG(2,q^4)$, Innov. Incidence Geom. 2 (2005), 35--56. \url{https://doi.org/10.2140/iig.2005.2.35}.
+\bibitem{CMP} B. Csajb\'ok, G. Marino and O. Polverino, \href{https://arxiv.org/abs/1607.06962}{Classes and equivalence of linear sets in $\PG(1,q^n)$}, J. Combin. Theory Ser. A 157 (2018), 402--426. \url{https://doi.org/10.1016/j.jcta.2018.03.007}.
+\bibitem{CMPe} B. Csajb\'ok, G. Marino and V. Pepe, \href{https://arxiv.org/abs/2306.07488}{On the maximum field of linearity of linear sets}, Bull. Lond. Math. Soc. 56 (2024), 3300--3315. \url{https://doi.org/10.1112/blms.13133}.
+\bibitem{CZ} B. Csajb\'ok and C. Zanella, \href{https://arxiv.org/abs/1705.00731}{Maximum scattered $\F_q$-linear sets of $\PG(1,q^4)$}, Discrete Math. 341 (2018), 74--80. \url{https://doi.org/10.1016/j.disc.2017.07.001}.
+\bibitem{DDPZ} J. De Beule, L. Demuys, O. Polverino and F. Zullo, \href{https://arxiv.org/abs/2611.08044}{Few-weight linear sets and divisibility of rank-metric codes}, preprint, arXiv:2611.08044.
+\bibitem{DB} M. De Boeck and G. Van de Voorde, \href{https://arxiv.org/abs/2006.04961v1}{The weight distributions of linear sets in $\PG(1,q^5)$}, arXiv:2006.04961v1 (2020).
+\bibitem{LP} G. Lunardon and O. Polverino, Blocking sets and derivable partial spreads, J. Algebraic Combin. 14 (2001), 49--56.
+\bibitem{LV} M. Lavrauw and G. Van de Voorde, On linear sets on a projective line, Des. Codes Cryptogr. 56 (2010), 89--104. \url{https://doi.org/10.1007/s10623-010-9393-9}.
+\bibitem{NPSZ} V. Napolitano, O. Polverino, P. Santonastaso and F. Zullo, \href{https://arxiv.org/abs/2107.10641}{Linear sets on the projective line with complementary weights}, Discrete Math. 345 (2022), 112890. \url{https://doi.org/10.1016/j.disc.2022.112890}.
+\bibitem{clubs} V. Napolitano, O. Polverino, P. Santonastaso and F. Zullo, \href{https://arxiv.org/abs/2209.13339v1}{Clubs and their applications}, arXiv:2209.13339v1 (2022). Published in SIAM J. Appl. Algebra Geom. 8 (2024), 493--518. \url{https://doi.org/10.1137/22M1523534}.
+\bibitem{min} V. Napolitano, O. Polverino, P. Santonastaso and F. Zullo, \href{https://arxiv.org/abs/2201.02003}{Classifications and constructions of minimum size linear sets}, arXiv:2201.02003.
+\bibitem{PP} P. Polito and O. Polverino, \href{https://ajc.maths.uq.edu.au/pdf/26/ajc_v26_p041.pdf}{Linear blocking sets in $\PG(2,q^4)$}, Australas. J. Combin. 26 (2002), 41--48.
+\bibitem{completion} S. Shai, \href{https://github.com/SaarShai/affine-completion/tree/b04d53af8514143f0be158a1b2b8fdcdf0bbeded}{Completing finite point sets without adding directions}, working preprint, 2026.
+\bibitem{TZZ} W. Tang, Y. Zhou and F. Zullo, \href{https://arxiv.org/abs/2201.12777}{On the automorphism groups of Lunardon--Polverino scattered linear sets}, Discrete Math. 346 (2023), 113313. \url{https://doi.org/10.1016/j.disc.2022.113313}.
+\end{thebibliography}
+\end{document}
